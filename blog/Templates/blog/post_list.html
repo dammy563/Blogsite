@@ -9,7 +9,9 @@
             <div class="row">
                {% for post in posts %}
                <div class="col-lg-8 col-sm-12">
-                  <div class="about_img"><img src="{% static 'images/img-8.png' %}"></div>
+                  <div class="about_img">{% if post.image %}
+                     <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                     {% endif %}</div>
                   <div class="like_icon"><img src="{% static 'images/like-icon.png' %}"></div>
                   <p class="post_text">Post By :  {{ post.author }} Date : {{ post.created_at|date:"d/m/Y" }}</p>
                   <h2 class="most_text">{{ post.title }}</h2>
